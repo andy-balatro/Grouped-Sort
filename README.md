@@ -1,0 +1,32 @@
+# Grouped Sort
+
+A [Lovely](https://github.com/ethangreen-dev/lovely-injector) mod for Balatro that keeps the same cards together when the hand is sorted. It doesn't need Steamodded.
+
+The game sorts by rank and suit, then by the order the cards were made in, so a Red Seal Steel King and a Red Seal Gold King of the same suit can end up in any order. With this mod, cards of the same rank and suit are grouped by enhancement, seal and edition:
+
+```
+K♠ Steel, Red Seal
+K♠ Steel, Red Seal
+K♠ Gold, Red Seal
+K♠ Gold
+K♥ Steel, Red Seal
+K♥ (plain)
+```
+
+- It works for both the **Rank** and **Suit** buttons, and for the sorting after each draw.
+- Cards with an enhancement, seal or edition come before plain ones. Groups follow the game's own order (the one in the collection).
+- **Seals before enhancements** (off by default) splits by seal first instead: all Red Seal Kings of a suit together, Steel then Gold, then the Blue Seal ones.
+
+Both settings are in the **Grouped Sort** tab of the game's settings (Options → Settings), and saved in `config/grouped-sort.jkr` in the game's save folder.
+
+The mod replaces how the hand sorts by rank and by suit, so other mods that change that may not work with it.
+
+## Development
+
+Link the repo into the mods folder so edits apply on the next game launch (PowerShell, from this repo):
+
+```powershell
+New-Item -ItemType Junction -Path "$env:APPDATA\Balatro\Mods\Grouped-Sort" -Target "$PWD"
+```
+
+To check what got injected, look at `%AppData%\Balatro\Mods\lovely\dump\main.lua`. Errors go to `Mods\lovely\log`.
