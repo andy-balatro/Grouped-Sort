@@ -14,6 +14,7 @@ K♥ (plain)
 ```
 
 - It works for both the **Rank** and **Suit** buttons, and for the sorting after each draw.
+- A card that changed suit (Sigil, a Star, ...) groups with the cards of its new suit. The game otherwise keeps it apart by the suit it started in.
 - Cards with an enhancement, seal or edition come before plain ones. Groups follow the game's own order (the one in the collection).
 - **Seals before enhancements** (off by default) splits by seal first instead: all Red Seal Kings of a suit together, Steel then Gold, then the Blue Seal ones.
 

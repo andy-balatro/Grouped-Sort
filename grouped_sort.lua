@@ -30,13 +30,15 @@ do
     return center and center.order or NONE - 1
   end
 
-  -- The game's sort value (Card:get_nominal) without its last part, which tells apart cards
-  -- that are otherwise equal by when they were made. That part is where the grouping goes.
+  -- The game's sort value (Card:get_nominal): rank and suit. It leaves out two parts the game
+  -- adds after them, which split cards that are otherwise the same: the suit a card started in
+  -- (a King of Spades that was a King of Hearts before Sigil isn't next to the other Kings of
+  -- Spades), and when it was made. The grouping goes between them.
   local function nominal(card, by_suit)
     local mult = by_suit and 1000 or 1
     if card.ability.effect == "Stone Card" then mult = -1000 end
     local base = card.base
-    return base.nominal + base.suit_nominal * mult + (base.suit_nominal_original or 0) * 0.0001 * mult + base.face_nominal
+    return base.nominal + base.suit_nominal * mult + base.face_nominal
   end
 
   -- Whether a goes before b when their rank and suit are the same, with the first modifier in
@@ -62,7 +64,12 @@ do
       end
       local before = groups_before(a, b)
       if before ~= nil then return before end
-      -- Like the game: the order cards were made in.
+      -- Like the game: the suit they started in, then the order they were made in.
+      local oa, ob = a.base.suit_nominal_original or 0, b.base.suit_nominal_original or 0
+      if oa ~= ob then
+        if descending then return oa > ob end
+        return oa < ob
+      end
       if descending then return a.unique_val > b.unique_val end
       return a.unique_val < b.unique_val
     end
