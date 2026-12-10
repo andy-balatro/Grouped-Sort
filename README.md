@@ -22,6 +22,11 @@ Both settings are in the **Grouped Sort** tab of the game's settings (Options �
 
 The mod replaces how the hand sorts by rank and by suit, so other mods that change that may not work with it.
 
+## Install
+
+1. Install Lovely: download `lovely-x86_64-pc-windows-msvc.zip` from the [Lovely releases](https://github.com/ethangreen-dev/lovely-injector/releases) and copy `version.dll` into the Balatro game directory (Steam → Balatro → Manage → Browse local files).
+2. Download `Grouped-Sort.zip` from the [latest release](https://github.com/andy-balatro/Grouped-Sort/releases/latest) and extract it into `%AppData%\Balatro\Mods`, so you get `Mods\Grouped-Sort\lovely.toml`.
+
 ## Development
 
 Link the repo into the mods folder so edits apply on the next game launch (PowerShell, from this repo):
