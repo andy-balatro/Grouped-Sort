@@ -1,5 +1,6 @@
 -- The mod's settings, in a "Grouped Sort" tab of the game's settings menu: whether the hand is
--- grouped, and whether seals split the groups before enhancements do.
+-- grouped, and whether seals split the groups before enhancements do. The hand's Chips/Seals
+-- button (in grouped_sort.lua) saves its mode here too.
 
 do
   local SETTINGS_FILE = "config/grouped-sort.jkr"
@@ -12,10 +13,11 @@ do
     local settings = ok and type(saved) == "table" and saved or {}
     if type(settings.enabled) ~= "boolean" then settings.enabled = true end
     if type(settings.seals_first) ~= "boolean" then settings.seals_first = false end
+    if type(settings.chips_first) ~= "boolean" then settings.chips_first = false end
     return settings
   end
 
-  local function save_settings()
+  function GroupedSort.save_settings()
     if not love.filesystem.getInfo("config") then love.filesystem.createDirectory("config") end
     love.filesystem.write(SETTINGS_FILE, STR_PACK(GroupedSort.settings))
   end
@@ -23,7 +25,7 @@ do
   GroupedSort.settings = load_settings()
 
   local function changed()
-    save_settings()
+    GroupedSort.save_settings()
     GroupedSort.resort()
   end
 

@@ -1,5 +1,5 @@
 [manifest]
-version = "1.0.0"
+version = "1.1.0"
 priority = 0
 
 # Append the mod to the end of the game's main.lua. By then CardArea is defined, so the mod can

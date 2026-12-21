@@ -5,7 +5,7 @@ A [Lovely](https://github.com/ethangreen-dev/lovely-injector) mod for Balatro th
 The game sorts by rank and suit, then by the order the cards were made in, so a Red Seal Steel King and a Red Seal Gold King of the same suit can end up in any order. With this mod, cards of the same rank and suit are grouped by enhancement, seal and edition:
 
 ```
-K♠ Steel, Red Seal
+K♠ Steel, Red Seal, +15 chips
 K♠ Steel, Red Seal
 K♠ Gold, Red Seal
 K♠ Gold
@@ -15,7 +15,9 @@ K♥ (plain)
 
 - It works for both the **Rank** and **Suit** buttons, and for the sorting after each draw.
 - A card that changed suit (Sigil, a Star, ...) groups with the cards of its new suit. The game otherwise keeps it apart by the suit it started in.
-- Cards with an enhancement, seal or edition come before plain ones. Groups follow the game's own order (the one in the collection).
+- Cards with an enhancement, seal or edition come before plain ones. Groups follow the game's own order (the one in the collection), except seals: Red, Gold, Blue, then Purple.
+- In each group, the cards with the most chips from Hiker go first.
+- A **Chips/Seals** button sits after the Rank and Suit buttons and shows the mode clicking it switches to. **Seals** groups as above. **Chips** puts the cards with the most Hiker chips first, whatever their seal and enhancement (rank and suit still come first). The mode is saved with the settings.
 - **Seals before enhancements** (off by default) splits by seal first instead: all Red Seal Kings of a suit together, Steel then Gold, then the Blue Seal ones.
 
 Both settings are in the **Grouped Sort** tab of the game's settings (Options → Settings), and saved in `config/grouped-sort.jkr` in the game's save folder.
