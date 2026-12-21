@@ -20,7 +20,7 @@ K♥ (plain)
 - A **Chips/Seals** button sits after the Rank and Suit buttons and shows the mode clicking it switches to. **Seals** groups as above. **Chips** puts the cards with the most Hiker chips first, whatever their seal and enhancement (rank and suit still come first). The mode is saved with the settings.
 - **Seals before enhancements** (off by default) splits by seal first instead: all Red Seal Kings of a suit together, Steel then Gold, then the Blue Seal ones.
 
-Both settings are in the **Grouped Sort** tab of the game's settings (Options → Settings), and saved in `config/grouped-sort.jkr` in the game's save folder.
+Both settings are on the **Grouped Sort** page of the game's settings (Options → Settings → **Andy's Mods**, the tab Andy's mods share), and saved in `config/grouped-sort.jkr` in the game's save folder.
 
 The mod replaces how the hand sorts by rank and by suit, so other mods that change that may not work with it.
 

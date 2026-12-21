@@ -1,6 +1,6 @@
--- The mod's settings, in a "Grouped Sort" tab of the game's settings menu: whether the hand is
--- grouped, and whether seals split the groups before enhancements do. The hand's Chips/Seals
--- button (in grouped_sort.lua) saves its mode here too.
+-- The mod's settings, on the "Grouped Sort" page of the settings menu's "Andy's Mods" tab:
+-- whether the hand is grouped, and whether seals split the groups before enhancements do. The
+-- hand's Chips/Seals button (in grouped_sort.lua) saves its mode here too.
 
 do
   local SETTINGS_FILE = "config/grouped-sort.jkr"
@@ -56,8 +56,9 @@ do
     } }
   end
 
-  -- lovely.toml adds the tab to the game's settings menu.
+  -- lovely.toml adds the page to the "Andy's Mods" tab of the game's settings menu (see
+  -- andys_mods.lua).
   function GroupedSort.add_settings_tab(tabs)
-    tabs[#tabs + 1] = { label = "Grouped Sort", tab_definition_function = settings_tab_contents }
+    AndysMods.add_page(tabs, { key = "grouped_sort", label = "Grouped Sort", contents = settings_tab_contents })
   end
 end

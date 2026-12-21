@@ -1,16 +1,17 @@
 [manifest]
-version = "1.1.0"
+version = "1.2.0"
 priority = 0
 
 # Append the mod to the end of the game's main.lua. By then CardArea is defined, so the mod can
-# wrap its sort. grouped_sort.lua goes first: it defines the GroupedSort table settings.lua uses.
+# wrap its sort. grouped_sort.lua goes before settings.lua: it defines the GroupedSort table
+# settings.lua uses. andys_mods.lua is the settings tab Andy's mods share.
 [[patches]]
 [patches.copy]
 target = "main.lua"
 position = "append"
-sources = ["grouped_sort.lua", "settings.lua"]
+sources = ["andys_mods.lua", "grouped_sort.lua", "settings.lua"]
 
-# Add the mod's tab to the settings menu, the way Cartomancer adds its own.
+# Add the mod's page to the "Andy's Mods" tab of the settings menu (see andys_mods.lua).
 [[patches]]
 [patches.pattern]
 target = "functions/UI_definitions.lua"
